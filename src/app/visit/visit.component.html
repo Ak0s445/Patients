@@ -1,0 +1,78 @@
+<div class="container mt-4">
+
+  <h2 class="mb-4">Látogatások</h2>
+
+  <!-- FORM -->
+  <div class="card mb-4">
+    <div class="card-header">
+      {{ selectedVisit ? 'Látogatás szerkesztése' : 'Új látogatás' }}
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="saveVisit()">
+
+        <div class="mb-3">
+          <label class="form-label">Páciens</label>
+          <select class="form-select" [(ngModel)]="visitForm.patientId" name="patientId" required>
+            <option value="">-- válassz --</option>
+            <option *ngFor="let p of patients" [value]="p.id">
+              {{ p.name }}
+            </option>
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Dátum</label>
+          <input type="date" class="form-control" [(ngModel)]="visitForm.date" name="date" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Diagnózis</label>
+          <input type="text" class="form-control" [(ngModel)]="visitForm.diagnosis" name="diagnosis" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Orvos</label>
+          <input type="text" class="form-control" [(ngModel)]="visitForm.doctor" name="doctor" required>
+        </div>
+
+        <button class="btn btn-primary me-2" type="submit">
+          {{ selectedVisit ? 'Mentés' : 'Hozzáadás' }}
+        </button>
+
+        <button *ngIf="selectedVisit" class="btn btn-secondary" type="button" (click)="resetForm()">
+          Mégse
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- TÁBLÁZAT -->
+  <table class="table table-striped" *ngIf="visits.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Páciens ID</th>
+        <th>Dátum</th>
+        <th>Diagnózis</th>
+        <th>Orvos</th>
+        <th>Műveletek</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let v of visits">
+        <td>{{ v.id }}</td>
+        <td>{{ v.patientId }}</td>
+        <td>{{ v.date | date:'yyyy-MM-dd' }}</td>
+        <td>{{ v.diagnosis }}</td>
+        <td>{{ v.doctor }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editVisit(v)">Szerkeszt</button>
+          <button class="btn btn-danger btn-sm" (click)="deleteVisit(v.id)">Törlés</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>

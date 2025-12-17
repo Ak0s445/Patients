@@ -1,0 +1,101 @@
+<div class="container mt-4">
+  <h2 class="mb-4">Páciensek</h2>
+
+  <div class="card mb-4">
+    <div class="card-header">
+      {{ isEditMode ? 'Páciens szerkesztése' : 'Új páciens felvétele' }}
+    </div>
+
+    <div class="card-body">
+      <form (ngSubmit)="isEditMode ? updatePatient() : addPatient()">
+
+        <div class="mb-3">
+          <label class="form-label">Név</label>
+          <input
+            class="form-control"
+            name="name"
+            [(ngModel)]="formPatient.name"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Születési dátum</label>
+          <input
+            type="date"
+            class="form-control"
+            name="birthDate"
+            [(ngModel)]="formPatient.birthDate"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">TAJ</label>
+          <input
+            class="form-control"
+            name="socialNumber"
+            [(ngModel)]="formPatient.socialNumber"
+            required
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Telefon</label>
+          <input
+            class="form-control"
+            name="phone"
+            [(ngModel)]="formPatient.phone"
+            required
+          />
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+          {{ isEditMode ? 'Mentés' : 'Hozzáadás' }}
+        </button>
+
+        <button
+          *ngIf="isEditMode"
+          type="button"
+          class="btn btn-secondary ms-2"
+          (click)="resetForm()"
+        >
+          Mégse
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- LISTA -->
+  <table class="table table-striped" *ngIf="patients.length">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Név</th>
+        <th>Születési dátum</th>
+        <th>TAJ</th>
+        <th>Telefon</th>
+        <th>Műveletek</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of patients">
+        <td>{{ p.id }}</td>
+        <td>{{ p.name }}</td>
+        <td>{{ p.birthDate | date:'yyyy-MM-dd' }}</td>
+        <td>{{ p.socialNumber }}</td>
+        <td>{{ p.phone }}</td>
+        <td>
+          <button class="btn btn-sm btn-warning me-2" (click)="editPatient(p)">
+            Szerkeszt
+          </button>
+          <button class="btn btn-sm btn-danger" (click)="deletePatient(p.id)">
+            Törlés
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
